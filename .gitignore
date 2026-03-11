@@ -1,0 +1,9 @@
+.idea
+.vscode
+_deps
+cmake-*
+build
+.DS_Store
+*.lck
+*.uf2
+**/ai
