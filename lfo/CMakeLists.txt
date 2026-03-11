@@ -43,16 +43,16 @@ if(NOT DEFINED PICO_TOOLCHAIN_PATH)
   endif()
 endif()
 
-# Include Pico SDK (from brain-sdk subdirectory)
-include(brain-sdk/pico_sdk_import.cmake)
+# Include Pico SDK (from shared brain-sdk submodule one level up)
+include(../brain-sdk/pico_sdk_import.cmake)
 
 project(lfo C CXX ASM)
 
 # Initialize the Pico SDK
 pico_sdk_init()
 
-# Add brain-sdk which includes brain libraries
-add_subdirectory(brain-sdk)
+# Add brain-sdk which includes brain libraries (path is relative to this CMakeLists)
+add_subdirectory(../brain-sdk brain-sdk)
 
 add_executable(lfo main.cpp)
 
